@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1a2b" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Weather" />
+  <meta name="format-detection" content="telephone=no" />
+  <meta name="description" content="A clean, fast weather forecast for Mission Viejo and any city — built for iPhone." />
+  <title>Weather Forecaster</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="icons/icon-180.png" />
+  <link rel="icon" type="image/png" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-tone="clear-day">
+  <div class="app" id="app">
+    <div class="glow glow-one" aria-hidden="true"></div>
+    <div class="glow glow-two" aria-hidden="true"></div>
+
+    <header class="topbar">
+      <div class="brand">
+        <img class="brand-icon" src="icons/icon-180.png" alt="" width="40" height="40" />
+        <div class="brand-copy">
+          <h1 class="brand-name">Weather Forecaster</h1>
+          <p class="brand-sub" id="brandSub">Mission Viejo, California</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="chip" id="unitBtn" type="button" aria-label="Switch temperature units">°F</button>
+        <button class="icon-btn" id="searchBtn" type="button" aria-label="Search for a city">🔍</button>
+        <button class="icon-btn" id="helpBtn" type="button" aria-label="How to install on iPhone">＋</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="install-card hidden" id="installCard" aria-label="Install on iPhone">
+        <div class="install-copy">
+          <strong>Add this forecast to your Home Screen</strong>
+          <span>Tap <b>Share</b> <span aria-hidden="true">⬆️</span> then <b>Add to Home Screen</b>.</span>
+        </div>
+        <button class="install-dismiss" id="installDismiss" type="button" aria-label="Dismiss install tip">Got it</button>
+      </section>
+
+      <section class="hero card" id="hero" aria-live="polite">
+        <div class="hero-main">
+          <div class="hero-icon" id="currentIcon" aria-hidden="true">⛅</div>
+          <div class="hero-temp-wrap">
+            <div class="hero-temp" id="currentTemp">--°</div>
+            <div class="hero-desc" id="currentDesc">Loading forecast…</div>
+          </div>
+        </div>
+        <div class="hero-meta">
+          <span id="hiLo">H --° · L --°</span>
+          <span class="dot" aria-hidden="true">·</span>
+          <span id="feelsLike">Feels like --°</span>
+        </div>
+        <div class="hero-foot">
+          <span class="pill" id="todayPill">Today</span>
+          <span class="updated" id="updatedAt">Updating…</span>
+          <button class="refresh-btn" id="refreshBtn" type="button" aria-label="Refresh forecast">↻ Refresh</button>
+        </div>
+      </section>
+
+      <section class="card hourly-card" aria-labelledby="hourlyTitle">
+        <div class="card-head">
+          <h2 id="hourlyTitle">Next 24 hours</h2>
+          <span class="card-sub" id="hourlySub">Hourly forecast</span>
+        </div>
+        <div class="hourly-scroll" id="hourly" role="list"></div>
+      </section>
+
+      <section class="card daily-card" aria-labelledby="dailyTitle">
+        <div class="card-head">
+          <h2 id="dailyTitle">7-day forecast</h2>
+          <span class="card-sub">High / low</span>
+        </div>
+        <div class="daily-list" id="daily" role="list"></div>
+      </section>
+
+      <section class="details-grid" id="details" aria-label="Current conditions"></section>
+
+      <div class="status" id="status" role="status" aria-live="polite"></div>
+    </main>
+
+    <footer class="footer">
+      <p>Forecast data from <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>.</p>
+      <p class="footer-small">Default location: Mission Viejo, CA · Built for iPhone · <span id="versionTag">v1.0</span></p>
+    </footer>
+  </div>
+
+  <div class="sheet hidden" id="searchSheet" role="dialog" aria-modal="true" aria-labelledby="searchTitle">
+    <div class="sheet-panel">
+      <div class="sheet-head">
+        <h2 id="searchTitle">Find a city</h2>
+        <button class="icon-btn" data-close-sheet="searchSheet" type="button" aria-label="Close search">✕</button>
+      </div>
+      <form class="search-form" id="searchForm">
+        <input id="searchInput" type="search" inputmode="search" autocomplete="off" placeholder="City, state or country" aria-label="City name" />
+        <button class="btn" type="submit">Search</button>
+      </form>
+      <button class="location-btn" id="geoBtn" type="button">📍 Use my current location</button>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <div class="sheet hidden" id="helpSheet" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="sheet-panel">
+      <div class="sheet-head">
+        <h2 id="helpTitle">Install on your iPhone</h2>
+        <button class="icon-btn" data-close-sheet="helpSheet" type="button" aria-label="Close help">✕</button>
+      </div>
+      <ol class="help-steps">
+        <li><b>Open this page in Safari.</b> If you tapped a link in an email, tap the share button first and choose “Open in Safari” if needed.</li>
+        <li><b>Tap the Share button</b> (the square with an arrow pointing up).</li>
+        <li><b>Scroll down and tap “Add to Home Screen.”</b></li>
+        <li><b>Tap “Add.”</b> A weather icon appears on your Home Screen and opens full-screen.</li>
+      </ol>
+      <p class="help-note">Tip: the app works offline after the first load and remembers your last city. It is not the Android TV app — it is a separate iPhone-friendly weather app built for you.</p>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
